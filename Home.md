@@ -16,6 +16,7 @@ Given an RNA-Seq data set and STAR genome alignments, the CTAT-Splicing module i
 
 <img src="images/ctat_splicing_igv_report_example.png" alt="igv_report_ctat_splicing_png" />
 
+<a href="files/ctat-splicing.igv.html">Right-click and download this example ctat-splicing.igv.html report</a> to explore in your browser.
 
 
 The CTAT-Splicing module is compatible and easily integrated with the CTAT-Mutations and CTAT-Fusions pipelines as part of the Trinity CTAT software ecosystem.

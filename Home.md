@@ -12,7 +12,9 @@ Our 'cancer introns' are currently defined as:
 * found in fewer than 5 GTEx normal samples
 * supported by at least 5 RNA-seq read alignments
 
-Given an RNA-Seq data set and STAR genome alignments, the CTAT-Splicing module identifies and annotates the occurrence of any of these introns and builds an interactive IGV-based report for navigating the evidence.
+Given an RNA-Seq data set and STAR genome alignments, the CTAT-Splicing module identifies and annotates the occurrence of any of these introns and builds an interactive IGV-based report for navigating the evidence. An igv-report example report highlighting the EGFRvIII oncogenic splicing variant is below:
+
+<img src="images/ctat_splicing_igv_report_example.png" alt="igv_report_ctat_splicing_png" />
 
 
 

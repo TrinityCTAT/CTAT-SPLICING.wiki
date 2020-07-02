@@ -30,7 +30,13 @@ The CTAT-Splicing software can be obtained from the [CTAT-Splicing Releases area
 
 Download and compile the software via running 'make' in the software base directory.
 
+Some additional python3 modules may be needed:
+```
+%  pip3 install igv-reports==1.0.1 requests
+```
+
 Alternatively, we have [Docker](https://hub.docker.com/r/trinityctat/ctat_splicing) and [Singularity](https://data.broadinstitute.org/Trinity/CTAT_SINGULARITY/CTAT-SPLICING/) images available.
+
 
 ### Data Resources Required
 

@@ -113,6 +113,9 @@ Entries reported here must meet the minimum read alignments required ( --min_tot
 
 
 
+# Questions, Comments, Tech Support?
+
+Contact us on our google group <https://groups.google.com/forum/#!forum/trinity_ctat_users>
 
 
 

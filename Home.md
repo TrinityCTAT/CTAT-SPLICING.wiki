@@ -49,6 +49,64 @@ Install this 'cancer_introns.*.tsv.gz' file into your CTAT genome lib using the 
 Once the above completes, you will be ready to run CTAT-Splicing.
 
 
+## Running CTAT-Splicing
+
+CTAT-Splicing reports are based on STAR alignment outputs, leveraging the following outputs from having run STAR RNA-seq alignments against the human reference genome as organized in the CTAT genome lib:
+
+* SJ.out.tab : introns identified and reported by STAR as supported by RNA-seq read alignments
+* Chimeric.out.junction : (optional) chimeric read alignments reported by STAR
+* Aligned.out.sorted.bam : (optional)  the aligned reads in bam format, required for visualization, ideally coordinate-sorted or will be coordinate-sorted as part of the CTAT-Splicing run.
+
+A typical full-featured invocation of CTAT-Splicing would be:
+
+```
+${CTAT_SPLICING_BASEDIR}/STAR_to_cancer_introns.py \
+       --SJ_tab_file  SJ.outl.tab \
+       --chimJ_file Chimeric.out.junction \
+       --vis \
+       --bam_file Aligned.out.sorted.bam \
+       --output_prefix my.samplename \
+       --sample_name  my.samplename
+```
+
+### CTAT-Splicing outputs
+
+Outputs consist of the following:
+
+* ${output_prefix}.introns : introns reported by STAR and annotated according to genes containing corresponding splice junctions. Formatted like so:
+
+```
+intron                 strand   genes                uniq_mapped  multi_mapped
+chr7:55019366-55142285  +       EGFR^ENSG00000146648.14 180     0
+chr7:55142438-55143304  +       EGFR^ENSG00000146648.14 171     0
+chr7:55143489-55146605  +       EGFR^ENSG00000146648.14 228     0
+...
+```
+
+* ${output_prefix}.cancer.introns : the list of candidate 'cancer introns' - those introns found to be enriched in cancer transcriptome samples. This file is formatted like so
+```
+intron                    strand  genes                    uniq_mapped  multi_mapped  TCGA_sample_counts                               GTEx_sample_counts  variant_name
+chr7:55200414-55202516    +       EGFR^ENSG00000146648.14  114          0             GBM:1:0.59,LGG:1:0.19                            NA                  EGFRvIVb
+chr7:55200414-55205255    +       EGFR^ENSG00000146648.14  114          0             GBM:6:3.55,LGG:2:0.38                            NA                  EGFRvIVa
+chr7:116771655-116774880  +       MET^ENSG00000105976.13   114          0             LUAD:12:2.14,LUSC:2:0.37,LGG:1:0.19              NA                  METx14del
+chr7:55019366-55155829    +       EGFR^ENSG00000146648.14  74           0             GBM:28:16.57,LGG:9:1.73,STAD:1:0.25,HNSC:1:0.18  NA                  EGFRvIII
+...
+```
+
+The cancer introns are annotated according to the types of tumor or normal samples that they were found in, and the percent of samples.
+
+For example: The cancer intron EGFRvIII was found in 28 TCGA glioblastoma samples (GBM), which corresponds to 16.57% of those samples. Each occurrence requires that the intron was found meeting the requirements indicated at top (min 5 supporting read alignments, etc).
+
+Entries reported here must meet the minimum read alignments required ( --min_total_reads, default 5).
+
+* ${output_prefix}.cancer.introns.prelim : contains all candidate cancer introns with at least 1 supporting read alignment. The above 'cancer.introns' file is filtered for --min_total_reads .
+
+* ${output_prefix}.ctat-splicing.igv.html : a self-contained interactive IGV-report in html format based on the cancer.introns report.
+
+>additional .bed and .bam outputs are provided and used to generate the above ctat-splicing.igv.html file, but can be loaded into a desktop IGV or other genome browser for further exploration.
+
+
+
 
 
 

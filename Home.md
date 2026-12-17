@@ -42,7 +42,7 @@ Alternatively, we have [Docker](https://hub.docker.com/r/trinityctat/ctat_splici
 
 CTAT-Splicing is compatible with the CTAT genome libraries distributed for use with CTAT-Fusion and CTAT-Mutations modules.  Options are available here: <https://data.broadinstitute.org/Trinity/CTAT_RESOURCE_LIB/>, so choose one, and below we refer to it as 'CTAT_resource_lib.tar.gz'.  The 'plug-n-play' libs are that... just download, unpack it (tar -zxvf filename.tar.gz)  If you need to use the source CTAT genome lib for some reason, [instructions on building the source genome lib are available](https://github.com/NCIP/ctat-genome-lib-builder/wiki), but its easier to just download and use the larger plug-n-play library.
 
-Once you have the CTAT genome lib installed, you can integrate the [CTAT-splicing data resource supplement](https://data.broadinstitute.org/Trinity/CTAT_RESOURCE_LIB/CANCER_SPLICING_LIB_SUPPLEMENT/).   Download either the GRCh37 or GRCh38 'cancer_introns.*.tsv.gz' file, whichever matches the corresponding CTAT genome library being used.
+Once you have the CTAT genome lib installed, you can integrate the [CTAT-splicing data resource supplement](https://data.broadinstitute.org/Trinity/CTAT_RESOURCE_LIB/CANCER_SPLICING_LIB_SUPPLEMENT/).   Download the GRCh38 'cancer_introns.GRCh38.*.tsv.gz' file (GRCh37 libs and supplements are no longer provided).
 
 Install this 'cancer_introns.*.tsv.gz' file into your CTAT genome lib using the following script included with the CTAT-Splicing software:
 
